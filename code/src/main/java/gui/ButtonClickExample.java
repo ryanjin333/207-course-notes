@@ -35,7 +35,14 @@ public class ButtonClickExample {
           JPanel buttonPanel = new JPanel();
           JButton submit = new JButton("Submit");
           buttonPanel.add(submit);
-          buttonPanel.add(new JButton("Cancel"));
+          JButton cancel = new JButton("Cancel");
+          buttonPanel.add(cancel);
+
+          cancel.addActionListener(
+              e -> {
+                firstNameField.setText("");
+                lastNameField.setText("");
+              });
 
           submit.addActionListener(
               new ActionListener() {

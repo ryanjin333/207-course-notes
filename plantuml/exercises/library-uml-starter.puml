@@ -27,19 +27,74 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+interface Borrowable {
+  + getLoanPeriodDays() : int
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+class LendableItem {
+  - format : ItemFormat
+  + getLoanPeriodDays() : int
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+class ReferenceItem
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+enum ItemFormat {
+  BOOK
+  DVD
+}
 
-' TODO: add the arrows between all of your types.
+class Catalogue {
+  + add(item : Item) : void
+  + find(catalogueNumber : String) : Optional<Item>
+}
+
+class Member {
+  - memberNumber : String
+}
+
+class Librarian {
+  + addItem(catalogue : Catalogue, item : Item) : void
+  + waiveFee(fee : LateFee) : void
+}
+
+class LateFee {
+  - amount : BigDecimal
+  - waived : boolean
+  + waive() : void
+}
+
+class Loan {
+  - dueDate : LocalDate
+  - returnedOn : LocalDate
+  + isActive() : boolean
+}
+
+class Hold {
+  - placedOn : LocalDate
+}
+
+class Library {
+  + signIn(memberNumber : String) : Optional<Member>
+  + borrow(member : Member, item : LendableItem) : Loan
+  + placeHold(member : Member, catalogueNumber : String) : Hold
+  - findActiveLoan(item : LendableItem) : Optional<Loan>
+}
+
+Item <|-- LendableItem
+Item <|-- ReferenceItem
+Borrowable <|.. LendableItem
+LendableItem --> ItemFormat
+Catalogue "1" --> "0..*" Item
+Library "1" --> "1" Catalogue
+Library "1" --> "0..*" Member
+Library "1" --> "0..*" Loan
+Library "1" --> "0..*" Hold
+Loan "0..*" --> "1" LendableItem
+Loan "0..*" --> "1" Member
+Hold "0..*" --> "1" LendableItem
+Hold "0..*" --> "1" Member
+Member "1" --> "0..*" LateFee
+Librarian ..> Catalogue
+Librarian ..> LateFee
 
 @enduml

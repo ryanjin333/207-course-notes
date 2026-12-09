@@ -3,7 +3,7 @@
  *
  * <p>{@code Manager} is the <em>high-level</em> class: managing work is the core
  * logic we care about. {@link Worker} and {@link SuperWorker} are <em>low-level</em>
- * details. As written, {@code Manager} depends directly on the concrete
+ * details. In the starter, {@code Manager} depends directly on the concrete
  * {@code Worker} class, so it only ever manages a plain {@code Worker} — even when
  * you hand it a {@code SuperWorker}. Adding another kind of worker would mean
  * rewriting this class.
@@ -28,9 +28,7 @@
  */
 public class Manager {
 
-  // TODO: the type of this field is the problem — it names a concrete class
-  //       rather than the abstraction. Change it to IWorker.
-  private Worker worker;
+  private IWorker worker;
 
   /**
    * Sets the worker that this manager manages.
@@ -38,9 +36,7 @@ public class Manager {
    * @param worker the worker to manage
    */
   public void setWorker(IWorker worker) {
-    // TODO: store the worker that was passed in, instead of ignoring it and
-    //       hard-coding a new Worker.
-    this.worker = new Worker();
+    this.worker = worker;
   }
 
   /**
